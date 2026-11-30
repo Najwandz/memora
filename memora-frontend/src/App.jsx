@@ -2,30 +2,59 @@ import { useState } from "react";
 import Home from "./pages/Home";
 import FixedSim from "./pages/FixedSim";
 import DynamicSim from "./pages/DynamicSim";
+import logo from "./assets/memora-logo.svg";
 
 export default function App() {
   const [page, setPage] = useState("home");
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <nav className="bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
-        <button onClick={() => setPage("home")} className="font-bold text-lg tracking-wide">
-          Memora
-        </button>
-        <div className="flex gap-2 text-sm">
-          <button onClick={() => setPage("home")} className={`px-3 py-1 rounded ${page === "home" ? "bg-blue-600" : "hover:bg-slate-700"}`}>
-            Beranda
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      <header className="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-800 pt-[env(safe-area-inset-top)]">
+        <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
+          <button
+            onClick={() => setPage("home")}
+            className="flex items-center gap-2.5 font-bold text-base sm:text-lg tracking-tight hover:opacity-90 transition shrink-0"
+          >
+            <img src={logo} alt="Memora" className="w-7 h-7 sm:w-8 sm:h-8" />
+            <span>Memora</span>
           </button>
-          <button onClick={() => setPage("fixed")} className={`px-3 py-1 rounded ${page === "fixed" ? "bg-blue-600" : "hover:bg-slate-700"}`}>
-            Fixed Partition
-          </button>
-          <button onClick={() => setPage("dynamic")} className={`px-3 py-1 rounded ${page === "dynamic" ? "bg-blue-600" : "hover:bg-slate-700"}`}>
-            Dynamic Partition
-          </button>
-        </div>
-      </nav>
 
-      <main className="flex-1">
+          <div className="flex items-center gap-1 sm:gap-2 bg-slate-800/80 p-1 rounded-xl">
+            <button
+              onClick={() => setPage("home")}
+              className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition touch-manipulation ${
+                page === "home"
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "text-slate-300 hover:text-white hover:bg-slate-700/60"
+              }`}
+            >
+              Beranda
+            </button>
+            <button
+              onClick={() => setPage("fixed")}
+              className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition touch-manipulation ${
+                page === "fixed"
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "text-slate-300 hover:text-white hover:bg-slate-700/60"
+              }`}
+            >
+              Fixed<span className="hidden sm:inline"> Partition</span>
+            </button>
+            <button
+              onClick={() => setPage("dynamic")}
+              className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition touch-manipulation ${
+                page === "dynamic"
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "text-slate-300 hover:text-white hover:bg-slate-700/60"
+              }`}
+            >
+              Dynamic<span className="hidden sm:inline"> Partition</span>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <main className="flex-1 w-full">
         {page === "home" && <Home onNavigate={setPage} />}
         {page === "fixed" && <FixedSim />}
         {page === "dynamic" && <DynamicSim />}
