@@ -1,36 +1,43 @@
-import axios from 'axios';
+// api.js — Service layer untuk komunikasi ke backend Memora.
+// Gunakan variabel lingkungan VITE_API_URL untuk mengatur URL backend.
+// Contoh di .env.local: VITE_API_URL=http://localhost:8000
+//
+// Catatan: Semua simulasi (alokasi, koalescing, kompaksi) SUDAH berjalan
+// full di frontend (memoryEngine.js) tanpa perlu backend.
+// File ini disiapkan jika kelak ada fitur online (riwayat simulasi, dsb).
 
-// Saat testing lokal gunakan localhost:8000. 
-// Nanti saat sudah di-deploy ke Render/Railway, ganti dengan URL publik Backend Anda.
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
-const apiClient = axios.create({
-  baseURL: API_BASE_URL,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-});
+async function request(method, path, body = null) {
+  const opts = {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+  };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(`${API_BASE_URL}${path}`, opts);
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`API ${method} ${path} → ${res.status}: ${text}`);
+  }
+  return res.json();
+}
 
-// 1. Cek apakah user sudah berstatus Premium (untuk membuka kunci Compaction Mode)
-export const checkUserPremiumStatus = async (userId = 'user-test-123') => {
-  const response = await apiClient.get(`/users/${userId}/status`);
-  return response.data; // Mengembalikan { user_id, username, is_premium }
-};
+// ── Alokasi memori via backend ──────────────────────────────────────────────
+export async function apiAllocate({ blocks, process_id, process_size, algorithm, mode, last_index }) {
+  return request('POST', '/api/allocate', { blocks, process_id, process_size, algorithm, mode, last_index });
+}
 
-// 2. Simpan hasil simulasi memori ke database
-export const saveSimulationHistory = async (simulationData) => {
-  // simulationData berisi: { user_id, algorithm, total_memory, fragmentation_rate, simulation_state }
-  const response = await apiClient.post('/simulations/save', simulationData);
-  return response.data; // Mengembalikan { status: "success", history_id }
-};
+// ── Dealokasi via backend ───────────────────────────────────────────────────
+export async function apiDeallocate({ blocks, process_id, mode, auto_coalesce }) {
+  return request('POST', '/api/deallocate', { blocks, process_id, mode, auto_coalesce });
+}
 
-// 3. Buat tagihan QRIS Xendit saat tombol "Buka Mode Compaction (Premium)" diklik
-export const createQrisPayment = async (userId = 'user-test-123', grossAmount = 15000) => {
-  const response = await apiClient.post('/payment/create-qris', {
-    user_id: userId,
-    gross_amount: grossAmount,
-  });
-  return response.data; // Mengembalikan { status, order_id, gross_amount, qris_url, ... }
-};
+// ── Koalescing via backend ──────────────────────────────────────────────────
+export async function apiCoalesce({ blocks }) {
+  return request('POST', '/api/coalesce', { blocks });
+}
 
-export default apiClient;
+// ── Kompaksi via backend ────────────────────────────────────────────────────
+export async function apiCompact({ blocks }) {
+  return request('POST', '/api/compact', { blocks });
+}

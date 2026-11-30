@@ -1,2 +1,29 @@
-node_modules
-dist
+# Virtual environment Python
+.venv/
+venv/
+env/
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Variabel lingkungan
+.env
+.env.local
+
+# Database lokal
+*.db
+*.sqlite3
+
+# Vercel
+.vercel/
+
+# Editor
+.DS_Store
+Thumbs.db
+*.log

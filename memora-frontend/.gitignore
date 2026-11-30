@@ -1,2 +1,26 @@
-node_modules
-dist
+# Dependensi
+node_modules/
+
+# Output build
+dist/
+
+# Variabel lingkungan (rahasia)
+.env
+.env.local
+.env.*.local
+
+# Cache
+.vite/
+.cache/
+
+# Android build artifacts (Capacitor)
+android/app/build/
+android/.gradle/
+android/local.properties
+*.apk
+*.aab
+
+# Editor
+.DS_Store
+Thumbs.db
+*.log
