@@ -2,8 +2,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.endpoints import router as api_router
 
-app = FastAPI(title="Memora API", description="Backend & Payment Integration")
+app = FastAPI(title="Memora API", version="1.0.0")
 
+# Izinkan akses dari frontend (React/Vite)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -14,6 +15,7 @@ app.add_middleware(
 
 app.include_router(api_router, prefix="/api")
 
+
 @app.get("/")
 def root():
-    return {"message": "Server Memora Backend aktif!"}
+    return {"status": "ok", "message": "Memora Backend API berjalan."}
