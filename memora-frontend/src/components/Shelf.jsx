@@ -3,7 +3,7 @@ import Book from './Book';
 
 export default function Shelf({
   blocks = [],
-  totalCapacity = 1024,
+  totalCapacity = 1000,
   onDropBook,
   onRemoveBook,
 }) {
@@ -28,7 +28,7 @@ export default function Shelf({
       >
         {blocks.length === 0 ? (
           <div className="w-full h-full flex flex-col items-center justify-center text-stone-500">
-            <span className="text-xs font-semibold">Rak Kosong</span>
+            <span className="text-xs font-semibold">Free</span>
             <span className="text-[11px] font-mono">{totalCapacity} MB</span>
           </div>
         ) : (
@@ -43,7 +43,7 @@ export default function Shelf({
                   className="h-full min-w-[44px] border-r border-dashed border-stone-400 last:border-r-0 flex flex-col items-center justify-center text-stone-500 transition-all duration-300 overflow-hidden"
                 >
                   <span className="text-xs font-medium truncate px-1">
-                    Kosong
+                    Free
                   </span>
                   <span className="text-[11px] font-mono">{block.size} MB</span>
                 </div>
@@ -58,7 +58,7 @@ export default function Shelf({
               <div
                 key={block.id}
                 style={{ width: `${blockWidth}%` }}
-                className="h-full min-w-[56px] shrink-0 flex overflow-hidden transition-all duration-300"
+                className="h-full min-w-[56px] shrink-0 flex border-r border-stone-300 last:border-r-0 overflow-hidden transition-all duration-300"
               >
                 <Book
                   book={{
@@ -72,12 +72,16 @@ export default function Shelf({
 
                 {remainingSize > 0 && (
                   <div
-                    style={{ width: `${100 - bookRatio}%` }}
-                    title={`Kosong: ${remainingSize} MB`}
-                    className="h-full border-r border-dashed border-stone-400 flex flex-col items-center justify-center text-stone-500 overflow-hidden"
+                    style={{
+                      width: `${100 - bookRatio}%`,
+                      backgroundImage:
+                        'repeating-linear-gradient(-45deg, #e7e5e4, #e7e5e4 6px, #d6d3d1 6px, #d6d3d1 12px)',
+                    }}
+                    title={`Fragmentasi Internal: ${remainingSize} MB`}
+                    className="h-full border-l border-dashed border-stone-400 flex flex-col items-center justify-center text-stone-600 overflow-hidden"
                   >
-                    <span className="text-xs font-medium truncate px-1">
-                      Kosong
+                    <span className="text-[11px] font-medium truncate px-1">
+                      Sisa
                     </span>
                     <span className="text-[11px] font-mono">
                       {remainingSize} MB
