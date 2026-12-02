@@ -5,7 +5,7 @@ export default function MetricsPanel({
   freeMemory = 0,
   externalFrag = 0,
   internalFrag = 0,
-  totalCapacity = 1024,
+  totalCapacity = 1000,
 }) {
   const usagePercent = Math.round((usedMemory / totalCapacity) * 100);
 
